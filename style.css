@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:    #ffccd5;
+  --deep:    #c2185b;
+  --rose:    #f48fb1;
+  --cream:   #fff0f3;
+  --brown:   #5d4037;
+  --white:   #ffffff;
+  --shadow:  rgba(194, 24, 91, 0.15);
+  --ease:    cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Playfair Display', serif;
+  background: var(--cream);
+  color: var(--brown);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── PAGE TRANSITION OVERLAY ── */
+#page-cover {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--deep);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+#page-cover.slide-in  { animation: coverIn  .45s var(--ease) forwards; }
+#page-cover.slide-out { animation: coverOut .45s var(--ease) forwards; }
+
+@keyframes coverIn  { from{transform:scaleY(0)} to{transform:scaleY(1)} }
+@keyframes coverOut { from{transform:scaleY(1)} to{transform:scaleY(0)} }
+
+/* ── NAV DOTS ── */
+#nav-dots {
+  position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
+  display: flex; gap: .55rem; z-index: 500;
+}
+#nav-dots a {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--rose); opacity: .45;
+  transition: opacity .3s, transform .3s;
+  display: block;
+}
+#nav-dots a.active { opacity: 1; transform: scale(1.4); background: var(--deep); }
+
+
+
+/* ── SHARED BUTTON ── */
+.btn {
+  display: inline-block;
+  padding: .75rem 2.2rem;
+  background: var(--deep); color: #fff;
+  border: none; border-radius: 50px;
+  font-family: 'Caveat', cursive; font-size: 1.3rem;
+  cursor: pointer; text-decoration: none;
+  box-shadow: 0 4px 18px var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px var(--shadow); }
+.btn.outline {
+  background: transparent;
+  border: 2px solid var(--deep); color: var(--deep);
+}
+
+/* ── SECTION TITLE ── */
+.page-title {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  color: var(--deep); text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 800;
+  background: rgba(0,0,0,.5);
+  align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white); border-radius: 20px;
+  padding: 2rem; max-width: 440px; width: 100%;
+  text-align: center; position: relative;
+  animation: popIn .35s var(--ease);
+  box-shadow: 0 12px 40px rgba(0,0,0,.2);
+}
+@keyframes popIn {
+  from { transform: scale(.8) translateY(20px); opacity: 0; }
+  to   { transform: scale(1) translateY(0);     opacity: 1; }
+}
+.modal img {
+  width: 100%; max-height: 210px; object-fit: cover;
+  border-radius: 12px; margin-bottom: 1rem;
+}
+.modal h3 { font-family: 'Caveat', cursive; font-size: 1.8rem; color: var(--deep); margin-bottom: .5rem; }
+.modal p  { font-size: .95rem; line-height: 1.8; }
+.modal .song { margin-top: .8rem; font-family: 'Caveat', cursive; color: #aaa; font-size: 1rem; }
+.modal-close {
+  position: absolute; top: .8rem; right: 1rem;
+  background: none; border: none; font-size: 1.6rem;
+  cursor: pointer; color: #ccc; line-height: 1;
+}
+.modal-close:hover { color: var(--deep); }
+
+/* ── HEARTS BURST ── */
+.heart-burst {
+  position: fixed; pointer-events: none; z-index: 9000;
+  font-size: 1.6rem;
+  animation: burstUp 1.2s ease forwards;
+}
+@keyframes burstUp {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-120px) scale(1.4); }
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 3px; }
+
+/* ── FADE-IN UTILITY ── */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.fade-in.delay-1 { transition-delay: .15s; }
+.fade-in.delay-2 { transition-delay: .3s; }
+.fade-in.delay-3 { transition-delay: .45s; }
+.fade-in.delay-4 { transition-delay: .6s; }

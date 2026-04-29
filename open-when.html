@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open When… 🎁</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #ow-page {
+    padding: 4rem 1.5rem 6rem;
+    max-width: 860px; margin: 0 auto;
+    text-align: center;
+  }
+
+  .ow-sub { font-style: italic; color: #a0616a; margin-bottom: 2.5rem; }
+
+  /* ── GRID ── */
+  .ow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+  }
+
+  .ow-card {
+    background: #fff;
+    border: 2.5px dashed var(--rose);
+    border-radius: 18px;
+    padding: 1.6rem 1rem;
+    cursor: pointer;
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem; color: var(--deep);
+    transition: transform .25s var(--ease), box-shadow .25s, border-color .25s;
+    opacity: 0; animation: cardIn .5s var(--ease) forwards;
+    user-select: none;
+  }
+  .ow-card:nth-child(1) { animation-delay: .05s; }
+  .ow-card:nth-child(2) { animation-delay: .12s; }
+  .ow-card:nth-child(3) { animation-delay: .19s; }
+  .ow-card:nth-child(4) { animation-delay: .26s; }
+  .ow-card:nth-child(5) { animation-delay: .33s; }
+  .ow-card:nth-child(6) { animation-delay: .40s; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .ow-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 10px 28px var(--shadow);
+    border-color: var(--deep);
+  }
+
+  .ow-icon { font-size: 2.4rem; display: block; margin-bottom: .6rem; }
+
+  /* ── MODAL EXTRAS ── */
+  .modal .song-btn {
+    display: inline-block; margin-top: 1rem;
+    padding: .45rem 1.2rem;
+    background: var(--deep); color: #fff;
+    border: none; border-radius: 30px;
+    font-family: 'Caveat', cursive; font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .page-nav { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div id="page-cover"></div>
+
+<section id="ow-page">
+  <h2 class="page-title fade-in">🎁 Open When…</h2>
+  <p class="ow-sub fade-in delay-1">Pick one. It's waiting for you. 💌</p>
+
+  <div class="ow-grid">
+    <div class="ow-card" onclick="openOW('sad')">
+      <span class="ow-icon">😢</span>…you're sad
+    </div>
+    <div class="ow-card" onclick="openOW('miss')">
+      <span class="ow-icon">💭</span>…you miss me
+    </div>
+    <div class="ow-card" onclick="openOW('sleep')">
+      <span class="ow-icon">🌙</span>…you can't sleep
+    </div>
+    <div class="ow-card" onclick="openOW('laugh')">
+      <span class="ow-icon">😂</span>…you need a laugh
+    </div>
+    <div class="ow-card" onclick="openOW('doubt')">
+      <span class="ow-icon">🤍</span>…you feel unsure
+    </div>
+    <div class="ow-card" onclick="openOW('happy')">
+      <span class="ow-icon">🎉</span>…you're happy
+    </div>
+  </div>
+
+  <div class="page-nav fade-in">
+    <a href="gallery.html" class="btn outline" data-nav>← Back</a>
+    <a href="quiz.html" class="btn" data-nav>Play a game →</a>
+  </div>
+</section>
+
+<!-- Modals -->
+<div class="modal-overlay" id="ow-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('ow-modal')">✕</button>
+    <img id="ow-img" src="" alt="">
+    <h3 id="ow-title"></h3>
+    <p id="ow-msg"></p>
+    <div id="ow-song" class="song"></div>
+  </div>
+</div>
+
+<div id="nav-dots"></div>
+
+
+<script src="app.js"></script>
+<script>
+  // ── Fill in your real messages and song names ──
+  const owData = {
+    sad: {
+      img:   'https://placehold.co/680x400/ffccd5/fff?text=For+You',
+      title: 'When you\'re sad… 💙',
+      msg:   'Hey. I see you. Whatever it is, it\'s okay to feel it. You don\'t have to be okay right now. But I want you to know — you are so loved, and this feeling won\'t last forever. I\'m here.',
+      song:  '🎵 Song: "Your comforting song here"'
+    },
+    miss: {
+      img:   'https://placehold.co/680x400/ce93d8/fff?text=Missing+You',
+      title: 'When you miss me… 💜',
+      msg:   'I miss you too. More than you know. But here\'s the thing — every time we\'re apart, I fall a little more in love with the idea of being back with you.',
+      song:  '🎵 Song: "Your missing-you song here"'
+    },
+    sleep: {
+      img:   'https://placehold.co/680x400/80cbc4/fff?text=Late+Night',
+      title: 'When you can\'t sleep… 🌙',
+      msg:   'Close your eyes. Think of that one afternoon we had — the light, the quiet, the way time felt slow. That\'s where I\'ll be. Goodnight, love.',
+      song:  '🎵 Song: "Your late-night song here"'
+    },
+    laugh: {
+      img:   'https://placehold.co/680x400/fff176/555?text=Haha',
+      title: 'When you need a laugh… 😂',
+      msg:   'Remember that time when [insert your funniest inside joke here]? Yeah. That. I\'m still not over it. 😂 You\'re ridiculous and I love you for it.',
+      song:  '🎵 Song: "Your happy song here"'
+    },
+    doubt: {
+      img:   'https://placehold.co/680x400/f48fb1/fff?text=I+Choose+You',
+      title: 'When you feel unsure… 🤍',
+      msg:   'Let me be clear: I choose you. Not because I have to. Because I want to. Every single day, I choose you. Don\'t forget that.',
+      song:  '🎵 Song: "Your reassuring song here"'
+    },
+    happy: {
+      img:   'https://placehold.co/680x400/ffcc80/555?text=Celebrate',
+      title: 'When you\'re happy… 🎉',
+      msg:   'YES! This is it. This is the energy. I love seeing you like this. You deserve every good thing. Enjoy every second of it. 🎊',
+      song:  '🎵 Song: "Your celebration song here"'
+    }
+  };
+
+  function openOW(key) {
+    const d = owData[key];
+    document.getElementById('ow-img').src         = d.img;
+    document.getElementById('ow-title').textContent = d.title;
+    document.getElementById('ow-msg').textContent   = d.msg;
+    document.getElementById('ow-song').textContent  = d.song;
+    openModal('ow-modal');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story 🕰️</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #timeline-page {
+    padding: 4rem 1.5rem 6rem;
+    max-width: 860px; margin: 0 auto;
+  }
+
+  .tl-intro { text-align: center; margin-bottom: 3rem; }
+  .tl-intro p { font-style: italic; color: #a0616a; font-size: 1.05rem; }
+
+  /* ── TIMELINE SPINE ── */
+  .timeline {
+    position: relative;
+    padding: 1rem 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--pink), var(--deep), var(--pink));
+    transform: translateX(-50%);
+  }
+
+  /* ── ITEM ── */
+  .tl-item {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: calc(50% + 2.5rem);
+    margin-bottom: 3.5rem;
+    position: relative;
+  }
+  .tl-item:nth-child(even) {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: calc(50% + 2.5rem);
+  }
+
+  /* dot on spine */
+  .tl-item::after {
+    content: attr(data-emoji);
+    position: absolute; left: 50%; top: 1.2rem;
+    transform: translateX(-50%);
+    font-size: 1.4rem;
+    background: var(--cream);
+    border-radius: 50%;
+    width: 2.4rem; height: 2.4rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 4px var(--pink);
+    z-index: 1;
+  }
+
+  /* ── CARD ── */
+  .tl-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.2rem;
+    max-width: 340px; width: 100%;
+    box-shadow: 0 6px 24px var(--shadow);
+    opacity: 0;
+    transition: opacity .6s var(--ease), transform .6s var(--ease);
+  }
+  .tl-item:nth-child(odd)  .tl-card { transform: translateX(-30px); }
+  .tl-item:nth-child(even) .tl-card { transform: translateX(30px); }
+  .tl-card.visible { opacity: 1; transform: translateX(0) !important; }
+
+  .tl-card img, .tl-card video {
+    width: 100%; height: 160px; object-fit: cover;
+    border-radius: 10px; margin-bottom: .8rem;
+    transform: rotate(-1.5deg);
+    box-shadow: 2px 2px 8px rgba(0,0,0,.12);
+  }
+  .tl-item:nth-child(even) .tl-card img,
+  .tl-item:nth-child(even) .tl-card video { transform: rotate(1.5deg); }
+
+  .tl-date {
+    font-family: 'Caveat', cursive;
+    font-size: .95rem; color: var(--rose);
+    margin-bottom: .3rem;
+  }
+  .tl-card h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem; color: var(--deep);
+    margin-bottom: .4rem;
+  }
+  .tl-card p { font-size: .9rem; line-height: 1.7; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .timeline::before { left: 1.2rem; }
+    .tl-item,
+    .tl-item:nth-child(even) {
+      justify-content: flex-start;
+      padding-left: 3.5rem;
+      padding-right: 0;
+    }
+    .tl-item::after { left: 1.2rem; }
+    .tl-card { max-width: 100%; }
+    .tl-item:nth-child(odd)  .tl-card { transform: translateX(20px); }
+    .tl-item:nth-child(even) .tl-card { transform: translateX(20px); }
+  }
+
+  .page-nav { text-align: center; margin-top: 3rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div id="page-cover"></div>
+
+<section id="timeline-page">
+  <div class="tl-intro fade-in">
+    <h2 class="page-title">🕰️ Our Story</h2>
+    <p>Every moment that brought us here…</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item" data-emoji="✨">
+      <div class="tl-card">
+        <img src="how-we-met.jpeg" alt="How we met">
+        <div class="tl-date">The beginning ✨</div>
+        <h3>How We Met</h3>
+        <p>Write the story of how you two first crossed paths. Keep it honest — the real version is always the best one.</p>
+      </div>
+    </div>
+
+    <div class="tl-item" data-emoji="🌙">
+      <div class="tl-card">
+        <img src="first-date.jpeg" alt="First date">
+        <div class="tl-date">First date 🌙</div>
+        <h3>The First Date</h3>
+        <p>Where you went, what made you laugh, the moment you knew this was different.</p>
+      </div>
+    </div>
+
+    <div class="tl-item" data-emoji="🗺️">
+      <div class="tl-card">
+        <img src="a-trip.jpeg" alt="A trip">
+        <div class="tl-date">Adventure 🗺️</div>
+        <h3>That Trip We Took</h3>
+        <p>A memory from somewhere you went together — even if it was just a drive to nowhere.</p>
+      </div>
+    </div>
+
+    <div class="tl-item" data-emoji="😂">
+      <div class="tl-card">
+        <img src="funny-moment.jpeg" alt="Funny moment">
+        <div class="tl-date">That one time 😂</div>
+        <h3>The Funniest Moment</h3>
+        <p>The story you both still laugh about. The one that's "you had to be there."</p>
+      </div>
+    </div>
+
+    <div class="tl-item" data-emoji="💖">
+      <div class="tl-card">
+        <video src="right-now.mp4" autoplay muted loop playsinline></video>
+        <div class="tl-date">Today 💖</div>
+        <h3>Right Now</h3>
+        <p>And here we are. Still choosing each other. Still writing the story.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-nav fade-in">
+    <a href="intro.html" class="btn outline" data-nav>← Back</a>
+    <a href="gallery.html" class="btn" data-nav>Memories →</a>
+  </div>
+</section>
+
+<div id="nav-dots"></div>
+
+
+<script src="app.js"></script>
+<script>
+  const cards = document.querySelectorAll('.tl-card');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  cards.forEach(c => obs.observe(c));
+</script>
+</body>
+</html>

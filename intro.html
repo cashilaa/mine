@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before Anything… 💌</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #intro-page {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 3rem 1.5rem;
+    background: linear-gradient(160deg, #fff0f3 0%, #ffe4ec 100%);
+  }
+
+  .intro-icon {
+    font-size: 3rem; margin-bottom: 1.2rem;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.18); }
+  }
+
+  .intro-label {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem; color: var(--rose);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: .6rem;
+  }
+
+  .intro-heading {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--deep); margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  /* typewriter box */
+  .typewriter-box {
+    background: #fff;
+    border-radius: 18px;
+    padding: 2rem 2.2rem;
+    max-width: 560px; width: 100%;
+    box-shadow: 0 8px 32px var(--shadow);
+    text-align: left;
+    min-height: 160px;
+    position: relative;
+  }
+
+  #typed-text {
+    font-size: 1.05rem; line-height: 1.9;
+    color: var(--brown);
+    white-space: pre-wrap;
+  }
+
+  #cursor {
+    display: inline-block;
+    width: 2px; height: 1.1em;
+    background: var(--deep);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink .7s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .intro-nav {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  }
+
+  /* decorative quote marks */
+  .typewriter-box::before {
+    content: '"';
+    position: absolute; top: .4rem; left: 1rem;
+    font-size: 4rem; color: var(--pink); line-height: 1;
+    font-family: 'Playfair Display', serif;
+  }
+</style>
+</head>
+<body>
+<div id="page-cover"></div>
+
+<section id="intro-page">
+  <div class="intro-icon">💌</div>
+  <div class="intro-label">A note, before we begin</div>
+  <h2 class="intro-heading fade-in">Before anything else…</h2>
+
+  <div class="typewriter-box fade-in delay-1">
+    <span id="typed-text"></span><span id="cursor"></span>
+  </div>
+
+  <div class="intro-nav fade-in delay-2">
+    <a href="index.html" class="btn outline" data-nav>← Back</a>
+    <a href="timeline.html" class="btn" id="next-btn" data-nav style="opacity:.4;pointer-events:none">Our Story →</a>
+  </div>
+</section>
+
+<div id="nav-dots"></div>
+
+
+<script src="app.js"></script>
+<script>
+  // ── Replace this message with your real words ──
+  const message =
+`I just want you to know…
+
+Before the photos, the memories, the timeline of everything we've been through —
+
+I want to say that making this felt like reliving every single moment with you.
+
+And I'd do it all again. Every single part.
+
+This is for you. 💖`;
+
+  let i = 0;
+  const el = document.getElementById('typed-text');
+  const nextBtn = document.getElementById('next-btn');
+
+  function type() {
+    if (i < message.length) {
+      el.textContent += message[i++];
+      setTimeout(type, i < 3 ? 60 : 28 + Math.random() * 22);
+    } else {
+      document.getElementById('cursor').style.display = 'none';
+      nextBtn.style.opacity = '1';
+      nextBtn.style.pointerEvents = 'auto';
+    }
+  }
+
+  setTimeout(type, 900);
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { overflow: hidden; }
+
+  #landing {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 2rem;
+  }
+
+  /* background image with zoom */
+  #landing::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: url('home.jpeg') center/cover no-repeat;
+    animation: zoomBg 18s ease infinite alternate;
+    filter: brightness(.55);
+  }
+  @keyframes zoomBg {
+    from { transform: scale(1); }
+    to   { transform: scale(1.08); }
+  }
+
+  .landing-content {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 1.2rem;
+  }
+
+  .landing-emoji {
+    font-size: 3.5rem;
+    animation: floatEmoji 3s ease-in-out infinite;
+  }
+  @keyframes floatEmoji {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+
+  .landing-content h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0,0,0,.6);
+    animation: fadeSlideDown .9s var(--ease) both;
+  }
+
+  .landing-content p {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: rgba(255,255,255,.88);
+    font-style: italic;
+    animation: fadeSlideDown .9s .2s var(--ease) both;
+  }
+
+  .landing-content .btn {
+    margin-top: .8rem;
+    animation: fadeSlideDown .9s .4s var(--ease) both;
+    font-size: 1.4rem; padding: .8rem 2.6rem;
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* floating petals */
+  .petal {
+    position: fixed; top: -40px; font-size: 1.4rem;
+    animation: fall linear infinite;
+    pointer-events: none; z-index: 0;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="page-cover"></div>
+
+<section id="landing">
+  <div class="landing-content">
+    <div class="landing-emoji">💖</div>
+    <h1>Hey My Love ❤️</h1>
+    <p>I made something just for you…</p>
+    <a href="intro.html" class="btn" data-nav>Enter ✨</a>
+  </div>
+</section>
+
+<div id="nav-dots"></div>
+
+
+<script src="app.js"></script>
+<script>
+  // floating petals
+  const petals = ['🌸','🌹','💮','🌺','✨','💫'];
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = petals[Math.floor(Math.random() * petals.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay    = (Math.random() * 8) + 's';
+    p.style.fontSize = (.8 + Math.random() * 1.2) + 'rem';
+    document.body.appendChild(p);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The End… or the Beginning 💖</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #final-page {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 4rem 1.5rem 6rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* background photo */
+  #final-page::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: url('home.jpeg') center/cover no-repeat;
+    filter: brightness(.35) blur(2px);
+  }
+
+  .final-content {
+    position: relative; z-index: 1;
+    max-width: 600px; width: 100%;
+  }
+
+  .final-heart {
+    font-size: 4rem;
+    animation: heartBeat 1.4s ease-in-out infinite;
+    display: block; margin-bottom: 1.2rem;
+  }
+  @keyframes heartBeat {
+    0%,100% { transform: scale(1); }
+    14%      { transform: scale(1.25); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.15); }
+    70%      { transform: scale(1); }
+  }
+
+  .final-label {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem; color: var(--rose);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: .6rem;
+  }
+
+  .final-heading {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: #fff;
+    text-shadow: 0 2px 16px rgba(0,0,0,.6);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  /* message lines */
+  .final-msg {
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 2rem 2.2rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+
+  .msg-line {
+    font-size: 1.05rem; line-height: 1.9;
+    color: rgba(255,255,255,.92);
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .msg-line.visible { opacity: 1; transform: translateY(0); }
+
+  .final-sig {
+    font-family: 'Caveat', cursive;
+    font-size: 2rem; color: var(--pink);
+    margin-top: 1.5rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .final-sig.visible { opacity: 1; transform: translateY(0); }
+
+  /* confetti */
+  .confetti {
+    position: fixed; top: -20px; pointer-events: none; z-index: 9000;
+    font-size: 1.3rem;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* restart btn */
+  #restart-btn {
+    margin-top: 1.5rem;
+    opacity: 0; transition: opacity .7s;
+  }
+  #restart-btn.visible { opacity: 1; }
+
+  .page-nav { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+  .page-nav .btn { opacity: 0; transition: opacity .7s; }
+  .page-nav .btn.visible { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="page-cover"></div>
+
+<section id="final-page">
+  <div class="final-content">
+    <span class="final-heart">💖</span>
+    <div class="final-label">And finally…</div>
+    <h2 class="final-heading">For you, Jackie.</h2>
+
+    <div class="final-msg">
+      <p class="msg-line" data-delay="0">Hi Jackie. 💖</p>
+      <p class="msg-line" data-delay="1">I don't even know where to start, so I'll just start here — with your name, because saying it already feels like something.</p>
+      <p class="msg-line" data-delay="2">I made this for you. Not because I had to. Not because it was a special occasion. But because I kept thinking about you and I needed somewhere to put all of it.</p>
+      <p class="msg-line" data-delay="3">I think about the way you laugh — like you forget to hold it in. I think about the way you talk about things you care about, how your whole face changes. I think about the small moments that probably meant nothing to you but meant everything to me.</p>
+      <p class="msg-line" data-delay="4">I notice things about you that I don't think you even notice about yourself. The way you show up for me. The way you carry yourself even on the hard days. The way you make ordinary moments feel like something worth remembering.</p>
+      <p class="msg-line" data-delay="5">You are not easy to forget, My Love. Trust me — I've tried to play it cool. 😄</p>
+      <p class="msg-line" data-delay="6">I want you to know that being around you feels like the kind of thing people write songs about. And I'm not just saying that. I mean it in the quietest, most honest way I know how.</p>
+      <p class="msg-line" data-delay="7">I don't know what the future looks like. But I know that whatever it holds, I want you in it. Not as a maybe. Not as a someday. As a real, actual, chosen thing. 🌹</p>
+      <p class="msg-line" data-delay="8">So if you ever doubt it — if you ever have a day where you feel unseen or forgotten or like you're too much or not enough — come back here. Read this again.</p>
+      <p class="msg-line" data-delay="9">Because I see you. I choose you. And I'd do it again in every version of this life. 💫</p>
+      <p class="msg-line" data-delay="10">Every. Single. Time.</p>
+    </div>
+
+    <div class="final-sig" id="final-sig">— Sheaila Wafula 🌹</div>
+
+    <div class="page-nav">
+      <a href="music.html" class="btn outline" id="back-btn" data-nav>← Back</a>
+      <a href="index.html" class="btn" id="restart-btn" data-nav>Start Over 🔄</a>
+    </div>
+  </div>
+</section>
+
+<div id="nav-dots"></div>
+
+
+<script src="app.js"></script>
+<script>
+  // Reveal lines one by one
+  const lines = document.querySelectorAll('.msg-line');
+  const sig   = document.getElementById('final-sig');
+  const restartBtn = document.getElementById('restart-btn');
+  const backBtn    = document.getElementById('back-btn');
+
+  lines.forEach(line => {
+    const delay = parseInt(line.dataset.delay) * 700 + 600;
+    setTimeout(() => line.classList.add('visible'), delay);
+  });
+
+  const afterLines = lines.length * 700 + 600;
+  setTimeout(() => {
+    sig.classList.add('visible');
+    restartBtn.classList.add('visible');
+    backBtn.classList.add('visible');
+    launchConfetti();
+  }, afterLines + 400);
+
+  // confetti
+  function launchConfetti() {
+    const pieces = ['💖','🌸','✨','💕','🌹','💫','🎊','💗'];
+    for (let i = 0; i < 30; i++) {
+      setTimeout(() => {
+        const el = document.createElement('span');
+        el.className = 'confetti';
+        el.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (3 + Math.random() * 4) + 's';
+        el.style.animationDelay    = '0s';
+        el.style.fontSize = (.8 + Math.random() * 1.2) + 'rem';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7000);
+      }, i * 120);
+    }
+  }
+</script>
+</body>
+</html>
