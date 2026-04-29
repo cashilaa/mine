@@ -99,9 +99,58 @@ window.addEventListener('DOMContentLoaded', () => {
   buildNavDots();
   initScrollReveal();
   startMusic();
+  initSparkles();
+  initFloatingHearts();
+  initRosePetals();
 
   // wire nav links
   document.querySelectorAll('a[data-nav]').forEach(a => {
     a.addEventListener('click', e => { e.preventDefault(); navigateTo(a.getAttribute('href')); });
   });
 });
+
+// ── SPARKLE CURSOR
+function initSparkles() {
+  const sparks = ['✨','💥','⭐','💨','❤️','🌸'];
+  document.addEventListener('mousemove', e => {
+    if (Math.random() > .35) return;
+    const el = document.createElement('span');
+    el.className = 'sparkle';
+    el.textContent = sparks[Math.floor(Math.random() * sparks.length)];
+    el.style.left = e.clientX + 'px';
+    el.style.top  = e.clientY + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 700);
+  });
+}
+
+// ── FLOATING HEARTS
+function initFloatingHearts() {
+  const hearts = ['❤️','💖','💕','💗','💓','🌹','✨'];
+  for (let i = 0; i < 10; i++) {
+    const el = document.createElement('span');
+    el.className = 'float-heart';
+    el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.bottom = '-40px';
+    el.style.animationDuration  = (10 + Math.random() * 14) + 's';
+    el.style.animationDelay     = (Math.random() * 12) + 's';
+    el.style.fontSize = (.7 + Math.random() * 1) + 'rem';
+    document.body.appendChild(el);
+  }
+}
+
+// ── ROSE PETALS
+function initRosePetals() {
+  const petals = ['🌸','🌹','🌺','🌷','❤️'];
+  for (let i = 0; i < 8; i++) {
+    const el = document.createElement('span');
+    el.className = 'rose-petal';
+    el.textContent = petals[Math.floor(Math.random() * petals.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (8 + Math.random() * 10) + 's';
+    el.style.animationDelay    = (Math.random() * 10) + 's';
+    el.style.fontSize = (.7 + Math.random() * .9) + 'rem';
+    document.body.appendChild(el);
+  }
+}

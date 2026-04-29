@@ -10,9 +10,18 @@
     padding: 4rem 1.5rem 6rem;
     max-width: 860px; margin: 0 auto;
     text-align: center;
+    position: relative; z-index: 1;
   }
 
-  .ow-sub { font-style: italic; color: #a0616a; margin-bottom: 2.5rem; }
+  /* fixed photo bg */
+  #ow-bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: url('a-trip.jpeg') center/cover no-repeat;
+    filter: brightness(.18) blur(3px);
+    pointer-events: none;
+  }
+
+  .ow-sub { font-style: italic; color: #e8b4c0; margin-bottom: 2.5rem; }
 
   /* ── GRID ── */
   .ow-grid {
@@ -23,7 +32,7 @@
   }
 
   .ow-card {
-    background: #fff;
+    background: rgba(255,255,255,.88);
     border: 2.5px dashed var(--rose);
     border-radius: 18px;
     padding: 1.6rem 1rem;
@@ -69,6 +78,7 @@
 </head>
 <body>
 <div id="page-cover"></div>
+<div id="ow-bg"></div>
 
 <section id="ow-page">
   <h2 class="page-title fade-in">🎁 Open When…</h2>
@@ -108,7 +118,6 @@
     <img id="ow-img" src="" alt="">
     <h3 id="ow-title"></h3>
     <p id="ow-msg"></p>
-    <div id="ow-song" class="song"></div>
   </div>
 </div>
 
@@ -122,47 +131,40 @@
     sad: {
       img:   'https://placehold.co/680x400/ffccd5/fff?text=For+You',
       title: 'When you\'re sad… 💙',
-      msg:   'Hey. I see you. Whatever it is, it\'s okay to feel it. You don\'t have to be okay right now. But I want you to know — you are so loved, and this feeling won\'t last forever. I\'m here.',
-      song:  '🎵 Song: "Your comforting song here"'
+      msg:   'Hey. I see you. Whatever it is, it\'s okay to feel it. You don\'t have to be okay right now. But I want you to know — you are so loved, and this feeling won\'t last forever. I\'m here.'
     },
     miss: {
       img:   'https://placehold.co/680x400/ce93d8/fff?text=Missing+You',
       title: 'When you miss me… 💜',
-      msg:   'I miss you too. More than you know. But here\'s the thing — every time we\'re apart, I fall a little more in love with the idea of being back with you.',
-      song:  '🎵 Song: "Your missing-you song here"'
+      msg:   'I miss you too. More than you know. But here\'s the thing — every time we\'re apart, I fall a little more in love with the idea of being back with you.'
     },
     sleep: {
       img:   'https://placehold.co/680x400/80cbc4/fff?text=Late+Night',
       title: 'When you can\'t sleep… 🌙',
-      msg:   'Close your eyes. Think of that one afternoon we had — the light, the quiet, the way time felt slow. That\'s where I\'ll be. Goodnight, love.',
-      song:  '🎵 Song: "Your late-night song here"'
+      msg:   'Close your eyes. Think of that one afternoon we had — the light, the quiet, the way time felt slow. That\'s where I\'ll be. Goodnight, love.'
     },
     laugh: {
       img:   'https://placehold.co/680x400/fff176/555?text=Haha',
       title: 'When you need a laugh… 😂',
-      msg:   'Remember that time when [insert your funniest inside joke here]? Yeah. That. I\'m still not over it. 😂 You\'re ridiculous and I love you for it.',
-      song:  '🎵 Song: "Your happy song here"'
+      msg:   'Remember that time when [insert your funniest inside joke here]? Yeah. That. I\'m still not over it. 😂 You\'re ridiculous and I love you for it.'
     },
     doubt: {
       img:   'https://placehold.co/680x400/f48fb1/fff?text=I+Choose+You',
       title: 'When you feel unsure… 🤍',
-      msg:   'Let me be clear: I choose you. Not because I have to. Because I want to. Every single day, I choose you. Don\'t forget that.',
-      song:  '🎵 Song: "Your reassuring song here"'
+      msg:   'Let me be clear: I choose you. Not because I have to. Because I want to. Every single day, I choose you. Don\'t forget that.'
     },
     happy: {
       img:   'https://placehold.co/680x400/ffcc80/555?text=Celebrate',
       title: 'When you\'re happy… 🎉',
-      msg:   'YES! This is it. This is the energy. I love seeing you like this. You deserve every good thing. Enjoy every second of it. 🎊',
-      song:  '🎵 Song: "Your celebration song here"'
+      msg:   'YES! This is it. This is the energy. I love seeing you like this. You deserve every good thing. Enjoy every second of it. 🎊'
     }
   };
 
   function openOW(key) {
     const d = owData[key];
-    document.getElementById('ow-img').src         = d.img;
+    document.getElementById('ow-img').src          = d.img;
     document.getElementById('ow-title').textContent = d.title;
     document.getElementById('ow-msg').textContent   = d.msg;
-    document.getElementById('ow-song').textContent  = d.song;
     openModal('ow-modal');
   }
 </script>

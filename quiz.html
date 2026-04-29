@@ -10,6 +10,14 @@
     padding: 4rem 1.5rem 6rem;
     max-width: 620px; margin: 0 auto;
     text-align: center;
+    position: relative; z-index: 1;
+  }
+
+  #quiz-bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: url('funny-moment.jpeg') center/cover no-repeat;
+    filter: brightness(.15) blur(4px);
+    pointer-events: none;
   }
 
   .quiz-sub { font-style: italic; color: #a0616a; margin-bottom: 2.5rem; }
@@ -136,6 +144,7 @@
 </head>
 <body>
 <div id="page-cover"></div>
+<div id="quiz-bg"></div>
 
 <section id="quiz-page">
   <h2 class="page-title fade-in">🎮 How Well Do You Know Us?</h2>

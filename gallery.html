@@ -10,9 +10,17 @@
     padding: 4rem 1.5rem 6rem;
     max-width: 900px; margin: 0 auto;
     text-align: center;
+    position: relative; z-index: 1;
   }
 
-  .gallery-sub { font-style: italic; color: #a0616a; margin-bottom: 2.5rem; }
+  #gallery-bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: url('first-date.jpeg') center/cover no-repeat;
+    filter: brightness(.15) blur(4px);
+    pointer-events: none;
+  }
+
+  .gallery-sub { font-style: italic; color: #e8b4c0; margin-bottom: 2.5rem; }
 
   /* ── POLAROID GRID ── */
   .polaroid-grid {
@@ -90,9 +98,10 @@
 </head>
 <body>
 <div id="page-cover"></div>
+<div id="gallery-bg"></div>
 
 <section id="gallery-page">
-  <h2 class="page-title fade-in">📸 Our Memories</h2>
+  <h2 class="page-title glow fade-in">📸 Our Memories</h2>
   <p class="gallery-sub fade-in delay-1">Click any photo to see the memory 💕</p>
 
   <div class="polaroid-grid">

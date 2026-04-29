@@ -10,6 +10,14 @@
     padding: 4rem 1.5rem 6rem;
     max-width: 900px; margin: 0 auto;
     text-align: center;
+    position: relative; z-index: 1;
+  }
+
+  #videos-bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: url('how-we-met.jpeg') center/cover no-repeat;
+    filter: brightness(.15) blur(4px);
+    pointer-events: none;
   }
 
   .videos-sub { font-style: italic; color: #a0616a; margin-bottom: 2.5rem; }
@@ -97,6 +105,7 @@
 </head>
 <body>
 <div id="page-cover"></div>
+<div id="videos-bg"></div>
 
 <section id="videos-page">
   <h2 class="page-title fade-in">🎥 Our Little Films</h2>

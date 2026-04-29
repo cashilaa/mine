@@ -11,7 +11,7 @@
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     text-align: center; padding: 3rem 1.5rem;
-    background: linear-gradient(160deg, #fff0f3 0%, #ffe4ec 100%);
+    position: relative; overflow: hidden;
   }
 
   .intro-icon {
@@ -27,30 +27,32 @@
     font-family: 'Caveat', cursive;
     font-size: 1.2rem; color: var(--rose);
     letter-spacing: .12em; text-transform: uppercase;
-    margin-bottom: .6rem;
+    margin-bottom: .6rem; position: relative; z-index: 1;
   }
 
   .intro-heading {
     font-size: clamp(1.6rem, 4vw, 2.4rem);
-    color: var(--deep); margin-bottom: 2rem;
-    font-style: italic;
+    color: #fff; margin-bottom: 2rem;
+    font-style: italic; position: relative; z-index: 1;
   }
 
   /* typewriter box */
   .typewriter-box {
-    background: #fff;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.25);
     border-radius: 18px;
     padding: 2rem 2.2rem;
     max-width: 560px; width: 100%;
-    box-shadow: 0 8px 32px var(--shadow);
+    box-shadow: 0 8px 32px rgba(0,0,0,.3);
     text-align: left;
     min-height: 160px;
-    position: relative;
+    position: relative; z-index: 1;
   }
 
   #typed-text {
     font-size: 1.05rem; line-height: 1.9;
-    color: var(--brown);
+    color: rgba(255,255,255,.92);
     white-space: pre-wrap;
   }
 
@@ -67,13 +69,14 @@
   .intro-nav {
     margin-top: 2.5rem;
     display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 1;
   }
 
   /* decorative quote marks */
   .typewriter-box::before {
     content: '"';
     position: absolute; top: .4rem; left: 1rem;
-    font-size: 4rem; color: var(--pink); line-height: 1;
+    font-size: 4rem; color: rgba(255,255,255,.3); line-height: 1;
     font-family: 'Playfair Display', serif;
   }
 </style>
@@ -82,6 +85,7 @@
 <div id="page-cover"></div>
 
 <section id="intro-page">
+  <div style="position:absolute;inset:0;z-index:0;background:url('how-we-met.jpeg') center/cover no-repeat;filter:brightness(.4) blur(2px);"></div>
   <div class="intro-icon">💌</div>
   <div class="intro-label">A note, before we begin</div>
   <h2 class="intro-heading fade-in">Before anything else…</h2>

@@ -9,10 +9,20 @@
   #timeline-page {
     padding: 4rem 1.5rem 6rem;
     max-width: 860px; margin: 0 auto;
+    position: relative;
+  }
+
+  /* fixed dim photo bg */
+  #tl-vid-bg {
+    position: fixed; inset: 0; z-index: -1;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(.18) blur(3px);
+    pointer-events: none;
   }
 
   .tl-intro { text-align: center; margin-bottom: 3rem; }
-  .tl-intro p { font-style: italic; color: #a0616a; font-size: 1.05rem; }
+  .tl-intro p { font-style: italic; color: #c9a0a8; font-size: 1.05rem; }
 
   /* ── TIMELINE SPINE ── */
   .timeline {
@@ -57,7 +67,7 @@
 
   /* ── CARD ── */
   .tl-card {
-    background: #fff;
+    background: rgba(255,255,255,.92);
     border-radius: 16px;
     padding: 1.2rem;
     max-width: 340px; width: 100%;
@@ -110,10 +120,11 @@
 </head>
 <body>
 <div id="page-cover"></div>
+<img id="tl-vid-bg" src="a-trip.jpeg" alt="">
 
 <section id="timeline-page">
   <div class="tl-intro fade-in">
-    <h2 class="page-title">🕰️ Our Story</h2>
+    <h2 class="page-title glow">🕰️ Our Story</h2>
     <p>Every moment that brought us here…</p>
   </div>
 
