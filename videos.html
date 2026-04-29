@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Videos 🎥</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #videos-page {
+    padding: 4rem 1.5rem 6rem;
+    max-width: 900px; margin: 0 auto;
+    text-align: center;
+  }
+
+  .videos-sub { font-style: italic; color: #a0616a; margin-bottom: 2.5rem; }
+
+  .video-grid {
+    display: flex; flex-wrap: wrap;
+    gap: 1.6rem; justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .video-card {
+    background: #fff;
+    padding: .75rem .75rem 2.8rem;
+    box-shadow: 4px 4px 18px rgba(0,0,0,.14);
+    width: 200px; cursor: pointer;
+    position: relative;
+    transition: transform .3s var(--ease), box-shadow .3s;
+    opacity: 0; animation: popPolaroid .5s var(--ease) forwards;
+  }
+  .video-card:nth-child(1) { transform: rotate(-3deg); animation-delay: .05s; }
+  .video-card:nth-child(2) { transform: rotate(2deg);  animation-delay: .12s; }
+  .video-card:nth-child(3) { transform: rotate(-2.5deg); animation-delay: .19s; }
+  .video-card:nth-child(4) { transform: rotate(3deg);  animation-delay: .26s; }
+  .video-card:nth-child(5) { transform: rotate(-1.5deg); animation-delay: .33s; }
+
+  @keyframes popPolaroid {
+    from { opacity: 0; transform: scale(.7); }
+    to   { opacity: 1; }
+  }
+
+  .video-card:hover {
+    transform: rotate(0deg) scale(1.06) !important;
+    box-shadow: 8px 8px 28px rgba(0,0,0,.22);
+    z-index: 10;
+  }
+
+  .video-thumb {
+    width: 100%; height: 130px;
+    background: #ffe4ec;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem;
+    position: relative; overflow: hidden;
+  }
+
+  .video-thumb video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  .video-card .caption {
+    font-family: 'Caveat', cursive;
+    font-size: 1rem; color: var(--brown);
+    text-align: center; margin-top: .5rem;
+  }
+
+  .video-card .hover-note {
+    position: absolute; inset: 0;
+    background: rgba(244,143,177,.88);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Caveat', cursive; font-size: 1rem;
+    color: #fff; text-align: center;
+    opacity: 0; transition: opacity .25s;
+    border-radius: 2px;
+  }
+  .video-card:hover .hover-note { opacity: 1; }
+
+  .video-card::before {
+    content: '';
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 40px; height: 18px;
+    background: rgba(255,220,230,.7);
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.1);
+  }
+
+  /* modal video */
+  #video-modal video {
+    width: 100%; border-radius: 12px;
+    margin-bottom: 1rem; max-height: 280px;
+  }
+
+  .page-nav { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div id="page-cover"></div>
+
+<section id="videos-page">
+  <h2 class="page-title fade-in">🎥 Our Little Films</h2>
+  <p class="videos-sub fade-in delay-1">Every second with you is worth replaying 💕</p>
+
+  <div class="video-grid">
+
+    <div class="video-card" onclick="showVideo(0)">
+      <div class="video-thumb">
+        <video src="video1.mp4" muted playsinline preload="metadata"></video>
+        <span>🎬</span>
+      </div>
+      <div class="hover-note">Play 🎥</div>
+      <div class="caption">Us, Captured 🖼️</div>
+    </div>
+
+    <div class="video-card" onclick="showVideo(1)">
+      <div class="video-thumb">
+        <video src="video2.mp4" muted playsinline preload="metadata"></video>
+        <span>🎬</span>
+      </div>
+      <div class="hover-note">Play 🎥</div>
+      <div class="caption">Mirror Moments 🪞</div>
+    </div>
+
+    <div class="video-card" onclick="showVideo(2)">
+      <div class="video-thumb">
+        <video src="video3.mp4" muted playsinline preload="metadata"></video>
+        <span>🎬</span>
+      </div>
+      <div class="hover-note">Play 🎥</div>
+      <div class="caption">Out & About 🌍</div>
+    </div>
+
+    <div class="video-card" onclick="showVideo(3)">
+      <div class="video-thumb">
+        <video src="video4.mp4" muted playsinline preload="metadata"></video>
+        <span>🎬</span>
+      </div>
+      <div class="hover-note">Play 🎥</div>
+      <div class="caption">Her Smile = Everything 🥰</div>
+    </div>
+
+    <div class="video-card" onclick="showVideo(4)">
+      <div class="video-thumb">
+        <video src="right-now.mp4" muted playsinline preload="metadata"></video>
+        <span>🎬</span>
+      </div>
+      <div class="hover-note">Play 🎥</div>
+      <div class="caption">Right Now</div>
+    </div>
+
+  </div>
+
+  <div class="page-nav fade-in">
+    <a href="gallery.html" class="btn outline" data-nav>← Back</a>
+    <a href="open-when.html" class="btn" data-nav>Open When… →</a>
+  </div>
+</section>
+
+<!-- Video Modal -->
+<div class="modal-overlay" id="video-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('video-modal')">✕</button>
+    <h3 id="vmodal-title"></h3>
+    <p id="vmodal-msg"></p>
+  </div>
+</div>
+
+<div id="nav-dots"></div>
+
+<script src="app.js"></script>
+<script>
+  const videos = [
+    { src: 'video1.mp4',    title: 'Us, Captured 🖼️', msg: 'Every picture tells a story, but ours? It\'s my favourite one.' },
+    { src: 'video2.mp4',    title: 'Mirror Moments 🪞', msg: 'Just us, being silly at home. No plans, no filter — just real.' },
+    { src: 'video3.mp4',    title: 'Out & About 🌍', msg: 'Anywhere feels like an adventure when you\'re next to me.' },
+    { src: 'video4.mp4',    title: 'Her Smile = Everything 🥰', msg: 'Making you happy is honestly my favourite thing to do. Always.' },
+    { src: 'right-now.mp4', title: 'Right Now 🎥', msg: 'This one is my favourite 💖' },
+  ];
+
+  function showVideo(i) {
+    const v = videos[i];
+    const modal = document.getElementById('video-modal');
+    const old = modal.querySelector('video');
+    if (old) old.remove();
+    const vid = document.createElement('video');
+    vid.src = v.src; vid.controls = true; vid.autoplay = true; vid.playsInline = true;
+    modal.querySelector('.modal').insertBefore(vid, modal.querySelector('h3'));
+    document.getElementById('vmodal-title').textContent = v.title;
+    document.getElementById('vmodal-msg').textContent   = v.msg;
+    openModal('video-modal');
+  }
+</script>
+</body>
+</html>

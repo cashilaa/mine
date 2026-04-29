@@ -6,18 +6,7 @@ const PAGES = [
 ];
 
 // ── NAV DOTS
-function buildNavDots() {
-  const nav = document.getElementById('nav-dots');
-  if (!nav) return;
-  const current = location.pathname.split('/').pop() || 'index.html';
-  PAGES.forEach(p => {
-    const a = document.createElement('a');
-    a.href = p;
-    if (p === current) a.classList.add('active');
-    a.addEventListener('click', e => { e.preventDefault(); navigateTo(p); });
-    nav.appendChild(a);
-  });
-}
+function buildNavDots() {}
 
 // ── PAGE TRANSITION
 function navigateTo(url) {
