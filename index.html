@@ -79,6 +79,31 @@
   @keyframes fall {
     to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
   }
+
+  /* ── JOKE POPUP ── */
+  #joke-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,.45);
+    align-items: center; justify-content: center;
+  }
+  #joke-overlay.show { display: flex; }
+  #joke-box {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.2rem 2rem;
+    max-width: 340px; width: 90%;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    animation: popIn .35s var(--ease);
+  }
+  #joke-box .joke-emoji { font-size: 2.8rem; margin-bottom: .6rem; }
+  #joke-box .joke-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem; color: var(--deep);
+    line-height: 1.6; margin-bottom: 1.4rem;
+  }
+  #joke-box .btn { font-size: 1.1rem; padding: .65rem 1.8rem; }
 </style>
 </head>
 <body>
@@ -89,15 +114,31 @@
     <div class="landing-emoji">💖</div>
     <h1>Hey My Love ❤️</h1>
     <p>I made something just for you…</p>
-    <a href="intro.html" class="btn" data-nav>Enter ✨</a>
+    <button class="btn" onclick="openJoke()">Enter ❤️</button>
   </div>
 </section>
+
+<!-- Joke Popup -->
+<div id="joke-overlay">
+  <div id="joke-box">
+    <div class="joke-emoji">😂</div>
+    <p class="joke-text">You think this is just a website?<br><br>Nope… it’s me trying to impress you in developer mode 😏💻😅</p>
+    <button class="btn" onclick="goNext()">Okay okay… show me 😅</button>
+  </div>
+</div>
 
 <div id="nav-dots"></div>
 
 
 <script src="app.js"></script>
 <script>
+  function openJoke() {
+    document.getElementById('joke-overlay').classList.add('show');
+  }
+  function goNext() {
+    document.getElementById('joke-overlay').classList.remove('show');
+    window.location.href = 'intro.html';
+  }
   // floating petals
   const petals = ['🌸','🌹','💮','🌺','✨','💫'];
   for (let i = 0; i < 14; i++) {

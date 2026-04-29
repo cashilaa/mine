@@ -44,6 +44,17 @@
 
   .quiz-options { display: flex; flex-direction: column; gap: .65rem; }
 
+  .song-embeds {
+    display: flex; gap: .8rem; justify-content: center;
+    flex-wrap: wrap; margin-bottom: .8rem;
+  }
+  .song-embed-box {
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 16px var(--shadow);
+    width: 180px; flex-shrink: 0;
+  }
+  .song-embed-box iframe { display: block; }
+
   .quiz-options button {
     background: #fff; border: 2px solid var(--pink);
     border-radius: 30px; padding: .65rem 1.2rem;
@@ -195,11 +206,12 @@
       wrong: 'The answer is everything, honestly 💕'
     },
     {
-      q: 'Which song do you wanna hear right now?',
-      opts: ['Option A', 'Option B', 'Option C', 'Option D'],
-      ans: 3,
-      right: 'That\'s our song! 🎵',
-      wrong: 'How could you forget our song! 😭'
+      q: 'Which song do you want us to hear right now?',
+      opts: ['Song 1 🎵', 'Song 2 🎵'],
+      ans: 0,
+      right: 'Great taste! 🎵',
+      wrong: 'Also a great pick! 💕',
+      songEmbed: true
     },
     {
       q: 'Who fell first?',
@@ -222,6 +234,23 @@
 
     const opts = document.getElementById('quiz-opts');
     opts.innerHTML = '';
+
+    if (q.songEmbed) {
+      const wrap = document.createElement('div');
+      wrap.className = 'song-embeds';
+      const songs = [
+        'https://www.boomplay.com/embed/1029847/MUSIC?colType=5&colID=476410',
+        'https://www.boomplay.com/embed/3662055/MUSIC?colType=5&colID=2245926'
+      ];
+      songs.forEach(src => {
+        const box = document.createElement('div');
+        box.className = 'song-embed-box';
+        box.innerHTML = `<iframe src="${src}" width="180" height="200" frameborder="0"></iframe>`;
+        wrap.appendChild(box);
+      });
+      opts.appendChild(wrap);
+    }
+
     q.opts.forEach((o, i) => {
       const btn = document.createElement('button');
       btn.textContent = o;
